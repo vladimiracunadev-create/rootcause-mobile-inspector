@@ -41,6 +41,8 @@ class _Chart {
   final double height;
 }
 
+/// Documento PDF en construcción: se compone con la API de contenido y se
+/// serializa con [build].
 class PdfDocument {
   final List<_Line> _lines = [];
 

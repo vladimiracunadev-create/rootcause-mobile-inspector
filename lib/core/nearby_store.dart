@@ -14,6 +14,7 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
+/// Una dirección BLE y los DÍAS distintos en que se observó.
 class NearbyDayRecord {
   const NearbyDayRecord({
     required this.address,
@@ -30,6 +31,11 @@ class NearbyDayRecord {
   final int lastSeenMillis;
 }
 
+/// Histórico de cercanía entre sesiones (opt-in), con retención acotada.
+///
+/// Minimización deliberada: se guarda el día, no la hora, de cada
+/// avistamiento. Basta para detectar un rastreador multi-día sin acumular
+/// una traza minuto a minuto del entorno del usuario.
 class NearbyStore {
   NearbyStore(this.directoryPath, {this.maxDevices = 300});
 

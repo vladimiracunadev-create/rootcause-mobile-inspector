@@ -4,8 +4,12 @@
 
 | Versión | Soporte |
 |---|---|
-| 0.1.x | ✅ Correcciones de seguridad |
-| < 0.1 | ❌ |
+| 0.8.x | ✅ Correcciones de seguridad |
+| < 0.8 | ❌ |
+
+> Se da soporte a la última serie menor publicada. Al publicar una versión
+> nueva, esta tabla se actualiza como parte del
+> [checklist de release](docs/RELEASE_CHECKLIST.md).
 
 ## Reportar una vulnerabilidad
 

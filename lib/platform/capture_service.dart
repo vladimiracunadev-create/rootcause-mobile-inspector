@@ -15,6 +15,8 @@ import '../core/snapshot_json.dart';
 import '../core/usage_baseline.dart';
 import 'collectors.dart';
 
+/// Resultado completo de una captura: lo que la UI y el Worker necesitan
+/// para decidir qué mostrar y qué notificar.
 class CaptureOutcome {
   const CaptureOutcome({
     required this.snapshot,
@@ -22,6 +24,8 @@ class CaptureOutcome {
     required this.history,
     required this.wentCritical,
     this.baselineDiff = const BaselineDiff(),
+    this.usageAnomalies = const [],
+    this.recentInstalls = const {},
   });
 
   final Snapshot snapshot;
@@ -36,13 +40,46 @@ class CaptureOutcome {
   /// actualizadas / eliminadas).
   final BaselineDiff baselineDiff;
 
+  /// Apps que se despegaron de su propio hábito de consumo en esta captura.
+  final List<AppUsageAnomaly> usageAnomalies;
+
+  /// Paquetes instalados dentro de la ventana de correlación temporal.
+  final Set<String> recentInstalls;
+
   /// Apps nuevas con superficie riesgosa o sideload — el caso que
   /// merece notificación aunque el veredicto global no sea crítico.
   List<AppRisk> get riskyNewApps => baselineDiff.newApps
       .where((a) => a.severity != Severity.normal || a.sideloaded)
       .toList();
+
+  /// Reevalúa ESTA captura con umbrales nuevos, sin volver a colectar.
+  ///
+  /// Conserva el contexto que la captura ya había reunido (apps nuevas,
+  /// escaladas de permisos, anomalías de consumo e instalaciones
+  /// recientes). Reevaluar sin él haría desaparecer de la pantalla cuatro
+  /// familias de hallazgo —`new-apps`, `perm-escalation`,
+  /// `app-usage-anomaly` y `load-rising-suspect`— con solo tocar un ajuste,
+  /// y `new-apps` es transitorio: no volvería a reportarse nunca.
+  ///
+  /// [history] debe EXCLUIR esta misma captura si ya se anexó al historial;
+  /// si no, la serie de tendencia la contaría dos veces.
+  Verdict reevaluate(
+    RuleThresholds thresholds, {
+    List<HistoryRow> history = const [],
+  }) => RuleEngine(thresholds: thresholds).evaluate(
+    snapshot,
+    history: history,
+    newApps: baselineDiff.newApps,
+    permGains: baselineDiff.permissionGains,
+    usageAnomalies: usageAnomalies,
+    recentInstalls: recentInstalls,
+  );
 }
 
+/// La única política de captura del sistema.
+///
+/// Con [directoryPath] nulo se evalúa en vivo sin persistir nada, que es
+/// el modo que usan los tests de widget.
 class CaptureService {
   const CaptureService(this.collectors);
 
@@ -117,6 +154,8 @@ class CaptureService {
       history: history,
       wentCritical: wentCritical,
       baselineDiff: diff,
+      usageAnomalies: usageAnomalies,
+      recentInstalls: recentInstalls,
     );
   }
 }

@@ -53,6 +53,16 @@ class HistoryRow {
   final int batteryTempC;
 }
 
+/// Historial de capturas en JSON Lines, sellado con una cadena de hashes.
+///
+/// Cada línea se sella al anexarse ([append]): la evidencia no puede
+/// guardarse sin sellarse. La retención acotada no rompe la cadena dentro
+/// de la ventana conservada.
+///
+/// Advertencia para quien lo modifique: el sello es el SHA-256 del mapa
+/// serializado, así que depende del ORDEN de claves de
+/// `SnapshotJson.toMap`. Reordenar ese mapa invalidaría el hash de todas
+/// las capturas ya escritas.
 class HistoryStore {
   HistoryStore(this.directoryPath, {this.maxRows = 500});
 

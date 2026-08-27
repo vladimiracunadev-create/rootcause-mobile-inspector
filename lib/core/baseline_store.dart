@@ -58,6 +58,12 @@ class BaselineDiff {
       permissionGains.isEmpty;
 }
 
+/// Baseline de apps instaladas: qué había la última vez.
+///
+/// Sostiene tres reglas (`new-apps`, `perm-escalation` y la correlación
+/// temporal de `load-rising-suspect`) y todas sus salvaguardas de
+/// honestidad: primera captura en silencio, marca de inicialización y
+/// migraciones que no acusan a nadie sin una referencia previa.
 class BaselineStore {
   BaselineStore(this.directoryPath);
 

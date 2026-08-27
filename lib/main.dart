@@ -16,7 +16,6 @@ import 'core/history_store.dart';
 import 'core/models.dart';
 import 'core/nearby.dart';
 import 'core/nearby_store.dart';
-import 'core/rule_engine.dart';
 import 'core/snapshot_json.dart';
 import 'meta.dart';
 import 'platform/capture_service.dart';
@@ -118,6 +117,7 @@ Future<void> backgroundCapture() async {
   }
 }
 
+/// Raíz de la aplicación: temas claro/oscuro y pantalla inicial.
 class RootCauseApp extends StatelessWidget {
   const RootCauseApp({super.key});
 
@@ -131,6 +131,8 @@ class RootCauseApp extends StatelessWidget {
   );
 }
 
+/// Contenedor de toda la app: concentra el estado de negocio, las pestañas
+/// visibles según el modo de visualización y las acciones del usuario.
 class InspectorHome extends StatefulWidget {
   const InspectorHome({super.key});
 
@@ -145,6 +147,11 @@ class _InspectorHomeState extends State<InspectorHome> {
   ConfigStore? _configStore;
   AppConfig _config = const AppConfig();
   String? _dataDir;
+
+  /// Última captura completa, con el contexto que reunió (apps nuevas,
+  /// escaladas, anomalías de consumo, instalaciones recientes). Se conserva
+  /// para poder reevaluarla al cambiar un ajuste sin perder esos hallazgos.
+  CaptureOutcome? _outcome;
   Snapshot? _snapshot;
   Verdict? _verdict;
   List<HistoryRow> _history = const [];
@@ -209,6 +216,7 @@ class _InspectorHomeState extends State<InspectorHome> {
 
     if (!mounted) return;
     setState(() {
+      _outcome = outcome;
       _snapshot = outcome.snapshot;
       _verdict = outcome.verdict;
       _history = outcome.history;
@@ -251,15 +259,19 @@ class _InspectorHomeState extends State<InspectorHome> {
 
     // Umbrales nuevos: se reevalúa la captura actual sin recapturar. El
     // historial ya contiene esta captura, así que se excluye de la serie.
-    final snapshot = _snapshot;
-    if (snapshot != null) {
+    //
+    // La reevaluación va por CaptureOutcome.reevaluate para conservar el
+    // contexto de la captura: sin él, cambiar cualquier ajuste —incluido el
+    // idioma, que pasa por aquí— borraría de la pantalla las apps nuevas,
+    // las escaladas de permisos, las anomalías de consumo y la correlación
+    // temporal.
+    final outcome = _outcome;
+    if (outcome != null) {
       final prior = _history.length > 1
           ? _history.sublist(1)
           : const <HistoryRow>[];
       setState(() {
-        _verdict = RuleEngine(
-          thresholds: next.thresholds,
-        ).evaluate(snapshot, history: prior);
+        _verdict = outcome.reevaluate(next.thresholds, history: prior);
       });
     }
   }

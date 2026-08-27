@@ -9,6 +9,12 @@ import 'package:flutter/services.dart';
 
 import '../core/models.dart';
 
+/// Cliente del canal `rootcause/collectors`.
+///
+/// Ningún método propaga excepciones: todos degradan a un valor neutro
+/// ante `PlatformException` (el nativo falló) y `MissingPluginException`
+/// (no hay nativo, el caso de `flutter test`). Es lo que permite arrancar
+/// la app entera en un test sin emulador.
 class PlatformCollectors {
   const PlatformCollectors();
 

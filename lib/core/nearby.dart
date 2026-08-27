@@ -11,6 +11,7 @@
 /// vive solo en memoria mientras la app está abierta.
 library;
 
+/// Un dispositivo Bluetooth LE visto durante la sesión de escaneo.
 class NearbyDevice {
   const NearbyDevice({
     required this.address,
@@ -31,6 +32,12 @@ class NearbyDevice {
   final int lastSeenMillis;
 }
 
+/// Sesión de escaneo BLE en memoria: acumula lo visto y marca lo
+/// persistente.
+///
+/// Vive solo mientras la app está abierta. La persistencia exige DOS
+/// condiciones a la vez (número de escaneos y lapso de tiempo):
+/// reaparecer tres veces en dos minutos no es seguir a nadie.
 class NearbySession {
   NearbySession({
     this.persistentMinScans = 3,

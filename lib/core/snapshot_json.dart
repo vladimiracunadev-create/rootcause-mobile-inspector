@@ -9,6 +9,11 @@ import 'dart:convert';
 import 'baseline_store.dart';
 import 'models.dart';
 
+/// Serializa una captura y su veredicto al formato forense.
+///
+/// El orden de las claves es parte del contrato: `HistoryStore` sella el
+/// resultado de [toMap], así que reordenarlas invalidaría la verificación
+/// de las capturas ya escritas.
 class SnapshotJson {
   /// Política de esquema: campos NUEVOS se agregan sin subir la versión
   /// (los lectores ignoran lo desconocido); solo un cambio que rompa la

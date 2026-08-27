@@ -10,6 +10,11 @@ import 'dart:io';
 
 import 'rule_engine.dart';
 
+/// Configuración de la app: idioma, modo de vista, capturas y umbrales.
+///
+/// Inmutable; se modifica con [copyWith]. Los valores por defecto se
+/// declaran una sola vez, en el constructor, y [AppConfig.fromMap] los
+/// reutiliza como respaldo al leer un archivo incompleto o corrupto.
 class AppConfig {
   const AppConfig({
     this.languageCode = '',
@@ -177,6 +182,10 @@ class AppConfig {
   };
 }
 
+/// Lee y escribe [AppConfig] en el sandbox, migrando formatos anteriores.
+///
+/// Nunca lanza: sin disco o con un archivo corrupto se opera con los
+/// valores por defecto.
 class ConfigStore {
   ConfigStore(this.directoryPath);
 

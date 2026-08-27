@@ -39,6 +39,14 @@ class RuleThresholds {
   final int patchCriticalDays;
 }
 
+/// Evalúa una captura y produce el veredicto.
+///
+/// Función pura y síncrona: sin E/S, sin reloj propio (el «ahora» sale de
+/// `snapshot.timestampMillis`) y sin dependencias de Flutter. Por eso las
+/// once familias de regla se prueban en CI sin emulador.
+///
+/// El veredicto global es la severidad MÁXIMA de los hallazgos; el puntaje
+/// es la suma de sus pesos y sirve para comparar capturas entre sí.
 class RuleEngine {
   const RuleEngine({this.thresholds = const RuleThresholds()});
 

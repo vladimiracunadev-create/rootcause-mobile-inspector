@@ -34,6 +34,10 @@ String _asString(Object? v, [String fallback = '?']) =>
 List<String> _asStringList(Object? v) =>
     v is List ? v.whereType<String>().toList() : const [];
 
+/// Memoria RAM del dispositivo en el instante de la captura.
+///
+/// [lowMemory] es el aviso del propio SO: manda sobre el ratio, porque el
+/// sistema sabe de su presión de memoria más que un porcentaje.
 class MemoryInfo {
   const MemoryInfo({
     required this.totalBytes,
@@ -84,6 +88,8 @@ class VolumeInfo {
   double get freeRatio => totalBytes > 0 ? freeBytes / totalBytes : 0.0;
 }
 
+/// Almacenamiento del volumen de datos, más los volúmenes adicionales
+/// detectados y la caché propia de la app.
 class StorageInfo {
   const StorageInfo({
     required this.totalBytes,
@@ -114,6 +120,9 @@ class StorageInfo {
   double get freeRatio => totalBytes > 0 ? freeBytes / totalBytes : 0.0;
 }
 
+/// Estado de la batería. Los campos que iOS no expone viajan con su flag
+/// de no-disponible ([temperatureAvailable]) en vez de con un valor
+/// inventado, y la regla correspondiente se omite.
 class BatteryInfo {
   const BatteryInfo({
     required this.levelPercent,
@@ -146,6 +155,10 @@ class BatteryInfo {
   final String healthLabel;
 }
 
+/// Estado de la red — solo lectura de metadatos.
+///
+/// La app no puede usar la red (no declara INTERNET): esto describe el
+/// transporte activo y el tráfico que el SO contabiliza, nada más.
 class NetworkStatus {
   const NetworkStatus({
     required this.connected,
@@ -187,6 +200,13 @@ const _accessibilityActiveFlag = 'accessibility-service';
 const _notificationListenerFlag = 'notification-listener';
 const _deviceAdminActiveFlag = 'device-admin-active';
 
+/// Una app de usuario auditada, con su superficie de permisos y el puntaje
+/// de riesgo ya calculado.
+///
+/// La política de puntaje vive en [AppRisk.fromMap] —no en el nativo— para
+/// que sea una sola en Android e iOS y se pueda probar sin dispositivo.
+/// Las métricas de uso valen -1 cuando el SO no las entregó: la ausencia de
+/// dato nunca se convierte en cero.
 class AppRisk {
   const AppRisk({
     required this.packageName,
@@ -297,6 +317,10 @@ class AppRisk {
   ];
 }
 
+/// Identificación del dispositivo y señales de integridad del sistema.
+///
+/// [appsAuditSupported] y [usageAccessGranted] son las dos banderas que
+/// deciden qué reglas pueden evaluarse en este equipo.
 class DeviceInfo {
   const DeviceInfo({
     required this.manufacturer,

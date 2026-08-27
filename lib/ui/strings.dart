@@ -51,6 +51,11 @@ String languageCodeOf(AppLang lang) => switch (lang) {
   AppLang.fr => 'fr',
 };
 
+/// Textos de la interfaz en el idioma resuelto.
+///
+/// Todo pasa por `_pick`, que obliga a declarar las cinco variantes: al
+/// añadir un idioma, el compilador señala cada cadena que falte. Los
+/// textos de hallazgos y permisos viven en los `part` de `strings/`.
 class AppStrings {
   const AppStrings(this.lang);
 

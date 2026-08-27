@@ -67,6 +67,11 @@ class AppUsageAnomaly {
   bool get hasActiveCapability => app.activeCapabilities.isNotEmpty;
 }
 
+/// Línea base de consumo por app: cuánto gasta cada una habitualmente.
+///
+/// Es lo que permite comparar una app CONSIGO MISMA en vez de con un
+/// umbral global. Las cuatro reglas de honestidad que la sostienen están
+/// en la documentación de esta librería.
 class UsageBaselineStore {
   UsageBaselineStore(
     this.directoryPath, {

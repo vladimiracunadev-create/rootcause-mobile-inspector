@@ -8,6 +8,10 @@ library;
 
 import 'dart:io';
 
+/// Registro local de errores con retención acotada.
+///
+/// Ninguna de sus operaciones lanza: un fallo del registro no debe tapar
+/// el error original ni provocar uno nuevo.
 class CrashLog {
   CrashLog(this.directoryPath, {this.maxEntries = 20});
 

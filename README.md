@@ -234,7 +234,7 @@ rootcause-mobile-inspector/
 
 ## 🚀 Validación automática
 
-- **`ci.yml`** — formato Dart, análisis estático, **127 tests Dart**, **20
+- **`ci.yml`** — formato Dart, análisis estático, **139 tests Dart**, **20
   tests JVM de la capa nativa**, build APK release (ubuntu) y build iOS sin
   firma (macos), en cada push/PR a `main`. Incluye el guardián de
   `INTERNET` (abajo).
@@ -348,6 +348,31 @@ Detalle completo → [`docs/LIMITACIONES.md`](docs/LIMITACIONES.md)
 
 ---
 
+## 📖 Documentación del sistema
+
+La documentación técnica, funcional, arquitectónica y operativa completa
+—pensada para incorporación, consulta técnica y auditoría— vive en
+[`docs/system-documentation/`](docs/system-documentation/README.md):
+
+- [Índice general de documentación](docs/system-documentation/README.md)
+- [Descripción general](docs/system-documentation/01-system-overview.md)
+- [Arquitectura](docs/system-documentation/03-architecture.md)
+- [Mapa completo del código](docs/system-documentation/04-code-map.md)
+- [Referencia técnica](docs/system-documentation/05-technical-reference.md)
+- [Explicación profunda del código](docs/system-documentation/06-deep-code-explanation.md)
+- [Persistencia y diccionario de datos](docs/system-documentation/07-database.md)
+- [Seguridad](docs/system-documentation/11-security.md)
+- [Riesgos y deuda técnica](docs/system-documentation/15-risks-and-technical-debt.md)
+- [Resumen ejecutivo](docs/system-documentation/17-executive-summary.md)
+- [Guía para nuevos desarrolladores](docs/system-documentation/18-new-developer-guide.md)
+- [Matriz de trazabilidad](docs/system-documentation/19-traceability-matrix.md)
+- [Documentos en PDF](docs/system-documentation/pdf/)
+
+Los PDF se generan desde los propios Markdown (fuente única) con
+`python scripts/docs_to_pdf.py`.
+
+---
+
 ## 📚 Rutas de lectura
 
 | Perfil | Documento |
@@ -357,6 +382,7 @@ Detalle completo → [`docs/LIMITACIONES.md`](docs/LIMITACIONES.md)
 | 🛡️ Seguridad | [`docs/DETECCION_AMENAZAS.md`](docs/DETECCION_AMENAZAS.md) · [`docs/COMPARATIVA_OSS.md`](docs/COMPARATIVA_OSS.md) · [`docs/POLITICA_DE_PRIVACIDAD_LOCAL.md`](docs/POLITICA_DE_PRIVACIDAD_LOCAL.md) · [`SECURITY.md`](SECURITY.md) |
 | 📋 Release | [`docs/RELEASE_MOVIL.md`](docs/RELEASE_MOVIL.md) · [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) · [`docs/DISTRIBUCION.md`](docs/DISTRIBUCION.md) · [`docs/CI_GITHUB.md`](docs/CI_GITHUB.md) · [`CHANGELOG.md`](CHANGELOG.md) · [`docs/ROADMAP.md`](docs/ROADMAP.md) |
 | 🧭 Producto | [`docs/PLAN_MAESTRO.md`](docs/PLAN_MAESTRO.md) · [`docs/CATALOGO_PRODUCTO.md`](docs/CATALOGO_PRODUCTO.md) · [`docs/LICENCIA_Y_DECISION.md`](docs/LICENCIA_Y_DECISION.md) · [`docs/RECLUTADORES.md`](docs/RECLUTADORES.md) |
+| 🔎 Auditoría | [`docs/system-documentation/`](docs/system-documentation/README.md) — 20 documentos: mapa de código, referencia de símbolos, trazabilidad, riesgos |
 | 📑 Todo | [`docs/INDEX.md`](docs/INDEX.md) |
 
 ---

@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart LR
-    subgraph DART["flutter test — 127 tests Dart, sin dispositivo"]
+    subgraph DART["flutter test — 139 tests Dart, sin dispositivo"]
         T1["rule_engine_test · trend_test<br/>umbrales y veredictos"]
         T2["models_test<br/>parsing defensivo + puntaje"]
         T3["snapshot_json_test<br/>export forense"]
@@ -67,7 +67,7 @@ de v0.2.0. Desde v0.8.0 la estrategia es partirla en dos:
 ## Ejecutar
 
 ```bash
-flutter test                 # los 127 tests Dart
+flutter test                 # los 139 tests Dart
 ```
 
 ```bash

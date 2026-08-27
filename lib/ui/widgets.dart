@@ -9,6 +9,8 @@ import '../core/models.dart';
 import 'strings.dart';
 import 'theme.dart';
 
+/// Formatea [bytes] con la unidad binaria mayor que dé un valor legible
+/// (B, KB, MB, GB, TB), con un decimal.
 String formatBytes(int bytes) {
   if (bytes < 1024) return '$bytes B';
   const units = ['KB', 'MB', 'GB', 'TB'];
@@ -21,6 +23,8 @@ String formatBytes(int bytes) {
   return '${value.toStringAsFixed(1)} ${units[unit]}';
 }
 
+/// Formatea una duración en milisegundos como `Nd Hh Mm`, omitiendo los
+/// días cuando no llega a uno.
 String formatUptime(int millis) {
   final totalMinutes = millis ~/ 60000;
   final days = totalMinutes ~/ (60 * 24);
@@ -29,6 +33,10 @@ String formatUptime(int millis) {
   return days > 0 ? '${days}d ${hours}h ${minutes}m' : '${hours}h ${minutes}m';
 }
 
+/// Formatea un instante epoch como `YYYY-MM-DD HH:MM:SS` en hora local.
+///
+/// Es el formato que ven el historial y el informe; el JSON forense
+/// conserva el epoch en crudo, que es comparable entre husos.
 String formatTimestamp(int millis) {
   final dt = DateTime.fromMillisecondsSinceEpoch(millis);
   String two(int v) => v.toString().padLeft(2, '0');
@@ -36,6 +44,7 @@ String formatTimestamp(int millis) {
       '${two(dt.hour)}:${two(dt.minute)}:${two(dt.second)}';
 }
 
+/// Punto de color del semáforo: la unidad visual mínima del veredicto.
 class SeverityDot extends StatelessWidget {
   const SeverityDot({super.key, required this.severity, this.size = 12});
 
@@ -53,6 +62,7 @@ class SeverityDot extends StatelessWidget {
   );
 }
 
+/// Fila etiqueta/valor de las tarjetas de datos.
 class InfoRow extends StatelessWidget {
   const InfoRow({super.key, required this.label, required this.value});
 
@@ -79,6 +89,7 @@ class InfoRow extends StatelessWidget {
   );
 }
 
+/// Tarjeta con título que agrupa una sección de datos.
 class SectionCard extends StatelessWidget {
   const SectionCard({super.key, required this.title, required this.children});
 
@@ -102,6 +113,10 @@ class SectionCard extends StatelessWidget {
   );
 }
 
+/// Banner del veredicto global: color, etiqueta y puntaje.
+///
+/// Envuelto en `Semantics` con la etiqueta del veredicto para que un
+/// lector de pantalla anuncie el resultado, que es lo imprescindible.
 class VerdictBanner extends StatelessWidget {
   const VerdictBanner({
     super.key,
@@ -155,6 +170,9 @@ class VerdictBanner extends StatelessWidget {
   }
 }
 
+/// Tarjeta de un hallazgo: severidad, título, evidencia, recomendación y,
+/// cuando existe una pantalla del sistema que lo resuelve, el botón de
+/// intervención.
 class FindingCard extends StatelessWidget {
   const FindingCard({
     super.key,
