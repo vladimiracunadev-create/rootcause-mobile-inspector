@@ -44,6 +44,8 @@ bloquea nada — detecta indicios (presión de memoria, almacenamiento crítico,
 temperatura anómala de batería, apps con superficie de permisos peligrosa,
 indicadores de root/jailbreak) y deja evidencia exportable.
 
+> 🐧 **Edición hermana para estaciones Linux:** [rootcause-linux-inspector](https://github.com/vladimiracunadev-create/rootcause-linux-inspector) — captura puntual de CPU, RAM, disco raíz, procesos y red con cobertura declarada, en Python + Tk. Estado **alfa**.
+
 ---
 
 ## 📱 Plataformas
